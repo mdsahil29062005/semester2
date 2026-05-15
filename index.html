@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DailyDaze</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">DailyDaze</div>
+    <nav class="nav">
+      <button id="newPostBtn" class="btn hidden">New Post</button>
+      <div id="userArea">
+        <button id="loginBtn" class="btn">Login</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="left-col">
+      <div class="search-wrap">
+        <input id="searchInput" placeholder="Search posts..." />
+      </div>
+
+      <div id="postsList" class="posts-list">
+        <!-- Posts rendered here -->
+      </div>
+    </section>
+
+    <aside class="right-col">
+      <div class="card">
+        <h3>About DailyDaze</h3>
+        <p>A simple blogging demo. Posts are stored in your browser (localStorage).</p>
+      </div>
+
+      <div class="card">
+        <h4>Your Profile</h4>
+        <div id="profileBox">
+          <p class="muted">Not logged in</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- New / Edit Post Modal -->
+  <div id="postModal" class="modal hidden">
+    <div class="modal-content">
+      <header class="modal-head">
+        <h2 id="postModalTitle">New Post</h2>
+        <button class="close-btn" data-close>&times;</button>
+      </header>
+      <form id="postForm" class="form">
+        <label>Title
+          <input id="postTitle" required maxlength="120" />
+        </label>
+        <label>Content
+          <textarea id="postContent" rows="8" required></textarea>
+        </label>
+        <label>Image URL (optional)
+          <input id="postImage" placeholder="https://..." />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" class="btn" data-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login / Signup Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content narrow">
+      <header class="modal-head">
+        <h2 id="authTitle">Login</h2>
+        <button class="close-btn" data-close>&times;</button>
+      </header>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab active">Login</button>
+        <button id="tabSignup" class="tab">Sign up</button>
+      </div>
+
+      <form id="authForm" class="form">
+        <label>Username
+          <input id="authUsername" required />
+        </label>
+        <label>Email (signup only)
+          <input id="authEmail" />
+        </label>
+        <label>Password
+          <input id="authPassword" type="password" minlength="4" required />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Submit</button>
+          <button type="button" class="btn" data-close>Close</button>
+        </div>
+        <p id="authMsg" class="muted"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Post Modal -->
+  <div id="viewModal" class="modal hidden">
+    <div class="modal-content large">
+      <header class="modal-head">
+        <h2 id="viewTitle">Post title</h2>
+        <button class="close-btn" data-close>&times;</button>
+      </header>
+      <article id="viewBody" class="post-body">
+        <!-- rendered -->
+      </article>
+
+      <section class="comments">
+        <h3>Comments</h3>
+        <div id="commentsList"></div>
+
+        <form id="commentForm" class="form comment-form">
+          <textarea id="commentText" rows="3" placeholder="Write a comment..." required></textarea>
+          <div class="form-actions">
+            <button class="btn primary">Add Comment</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <small>&copy; <span id="year"></span> DailyDaze — demo app</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
